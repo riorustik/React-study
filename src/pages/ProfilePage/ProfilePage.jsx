@@ -1,31 +1,28 @@
-import './ProfilePage.css'
+import styles from './ProfilePage.module.css'
 import userAvatar from './../../assets/avatar.jpg'
 
 export const ProfilePage = () => {
     return (
-        <main className="profile-grid">
+        <main className={styles.grid}>
             {/* Круг 1: Главная аватарка (просто картинка) */}
             <img src={userAvatar}
                  alt='Аватар профиля'
-                 className='profile__circle profile__circle_type_avatar' />
+                 className={`${styles.avatar} ${styles.circle}`}/>
 
-            <div className="profile__user-info">
-                <h1 className="profile__name">Rustamushka</h1>
-                <p className="profile__status">Saratov</p>
+            <div className={styles.nickname}>
+                <h1 className={styles.name}>Rustamushka</h1>
+                <p className={styles.status}>Saratov</p>
             </div>
 
             <a href="#posts"
-               className={'profile__circle profile__circle_type_posts'}>
+               className={`${styles.posts} ${styles.circle}`}>
                 <h1> POSTS </h1>
             </a>
 
             <a href="#posts"
-               className='profile__circle profile__circle_type_info'>
+               className={`${styles.info} ${styles.circle}`}>
                 <span className="material-symbols-outlined">INFORMATION</span>
             </a>
-
-
-
         </main>
     )
 }

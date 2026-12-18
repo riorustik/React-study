@@ -1,8 +1,8 @@
 import React from "react";
-import styles from "./NavBar.css";
+import styles from "./NavBar.module.css";
 import {Link} from "react-router";
 
-export function NavBar() {
+export const NavBar = () => {
     return (
         <nav className={styles.nav}>
             <Link to="/ProfilePage"

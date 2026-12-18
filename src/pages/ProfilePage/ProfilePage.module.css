@@ -1,4 +1,4 @@
-.profile-grid{
+.grid {
     background-color: #f48128;
     height: 100vh;
     padding: 50px 5% 30px 15%;
@@ -14,7 +14,7 @@
     gap: 24px;
 }
 
-.profile__circle{
+.circle {
     font-family: "Antonio", sans-serif;
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -31,27 +31,22 @@
     text-decoration: none;
 }
 
-/* Размер самой иконки */
-.profile__icon {
-    font-size: 48px;
-}
-
 /* 3. Внешний вид текста в блоке ФИО */
-.profile__name {
-    color: #ffffff;
-    font-size: 36px;
-    margin: 0 0 8px 0;
+.name {
+    /*color: #ffffff;*/
+    font-size: 46px;
+    /*margin: 0 0 8px 0;*/
 }
 
-.profile__status {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 18px;
+.status {
+    /*color: rgba(255, 255, 255, 0.85);*/
+    font-size: 30px;
     margin: 0;
 }
 
 
 /* 1. Главный аватар (слева сверху) */
-.profile__circle_type_avatar {
+.avatar {
     /* Занимает пространство от 1-й до 5-й вертикальной линии (4 колонки в ширину) */
     grid-column: 1 / 5;
     /* Занимает пространство от 1-й до 3-й горизонтальной линии (2 ряда в высоту) */
@@ -59,7 +54,7 @@
 }
 
 /* 2. Блок с ФИО (строго под главным аватаром) */
-.profile__user-info {
+.nickname {
     font-family: "Antonio", sans-serif;
     /* Занимает с 1-й по 6-ю вертикальную линию (5 колонок, чтобы длинное имя не переносилось) */
     grid-column: 1 / 6;
@@ -72,7 +67,7 @@
 }
 
 /* 3. Круг-ссылка «Посты» (справа сверху) */
-.profile__circle_type_posts {
+.posts {
     /* Занимает с 9-й по 13-ю вертикальную линию (4 колонки у самого правого края сетки) */
     grid-column: 9 / 13;
     /* Занимает 1-й и 2-й ряды (на одном уровне с аватаркой) */
@@ -81,7 +76,7 @@
 }
 
 /* 4. Круг-ссылка «Инфо» (справа снизу, со смещением влево) */
-.profile__circle_type_info {
+.info {
     /* Занимает с 7-й по 10-ю вертикальную линию (3 колонки — поэтому этот круг будет меньше верхнего) */
     grid-column: 6 / 9;
     /* Занимает 3-й и 4-й ряды (ниже правого верхнего круга) */

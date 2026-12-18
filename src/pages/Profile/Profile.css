@@ -1,0 +1,92 @@
+.profile-grid{
+    background-color: #f48128;
+    height: 100vh;
+    padding: 50px 5% 30px 15%;
+    box-sizing: border-box;
+
+    /* Включаем режим сетки */
+    display: grid;
+    /* Делим ширину на 12 равных колонок */
+    grid-template-columns: repeat(12, 1fr);
+    /* Делим высоту на 4 условных ряда */
+    grid-template-rows: repeat(4, minmax(100px, auto));
+    /* Расстояние между всеми ячейками сетки */
+    gap: 24px;
+}
+
+.profile__circle{
+    font-family: "Antonio", sans-serif;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    object-fit: cover;
+
+    /* Центрируем иконку внутри ссылок <a> */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Размер самой иконки */
+.profile__icon {
+    font-size: 48px;
+}
+
+/* 3. Внешний вид текста в блоке ФИО */
+.profile__name {
+    color: #ffffff;
+    font-size: 36px;
+    margin: 0 0 8px 0;
+}
+
+.profile__status {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 18px;
+    margin: 0;
+}
+
+
+/* 1. Главный аватар (слева сверху) */
+.profile__circle_type_avatar {
+    /* Занимает пространство от 1-й до 5-й вертикальной линии (4 колонки в ширину) */
+    grid-column: 1 / 5;
+    /* Занимает пространство от 1-й до 3-й горизонтальной линии (2 ряда в высоту) */
+    grid-row: 1 / 3;
+}
+
+/* 2. Блок с ФИО (строго под главным аватаром) */
+.profile__user-info {
+    font-family: "Antonio", sans-serif;
+    /* Занимает с 1-й по 6-ю вертикальную линию (5 колонок, чтобы длинное имя не переносилось) */
+    grid-column: 1 / 6;
+    /* Занимает с 3-й по 5-ю горизонтальную линию (3-й и 4-й ряды, сразу под фото) */
+    grid-row: 3 / 5;
+    /* Прижимает блок к верхнему краю его ячейки (по умолчанию в Grid элементы растягиваются на всю высоту ряда) */
+    align-self: start;
+    /* Небольшой внутренний отступ сверху, чтобы отодвинуть текст от нижней границы аватарки */
+    /*padding-top: 16px;*/
+}
+
+/* 3. Круг-ссылка «Посты» (справа сверху) */
+.profile__circle_type_posts {
+    /* Занимает с 9-й по 13-ю вертикальную линию (4 колонки у самого правого края сетки) */
+    grid-column: 9 / 13;
+    /* Занимает 1-й и 2-й ряды (на одном уровне с аватаркой) */
+    grid-row: 1 / 3;
+    font-size: 70px;
+}
+
+/* 4. Круг-ссылка «Инфо» (справа снизу, со смещением влево) */
+.profile__circle_type_info {
+    /* Занимает с 7-й по 10-ю вертикальную линию (3 колонки — поэтому этот круг будет меньше верхнего) */
+    grid-column: 6 / 9;
+    /* Занимает 3-й и 4-й ряды (ниже правого верхнего круга) */
+    grid-row: 3 / 5;
+    margin-top: -105px;
+    margin-left: -20px;
+    font-size: 40px;
+}

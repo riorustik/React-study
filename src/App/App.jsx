@@ -1,12 +1,12 @@
 import './App.css'
-import {Profile} from './../pages/Profile/Profile'
+import {ProfilePage} from '../pages/ProfilePage/ProfilePage.jsx'
 // import {NavBar} from "./../components/NavBar/NavBar.jsx";
 
 function App() {
     return (
         <>
             {/*<NavBar/>*/}
-            <Profile />
+            <ProfilePage />
         </>
     )
 }

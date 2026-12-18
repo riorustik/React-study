@@ -5,7 +5,7 @@ import {Link} from "react-router";
 export function NavBar() {
     return (
         <nav className={styles.nav}>
-            <Link to="/Profile"
+            <Link to="/ProfilePage"
                   className={`${styles.navLink}`}><i className="fa-solid fa-house"></i></Link>
             <Link to="/Chats"
                   className={styles.navLink}><i className="fa-solid fa-comments"></i></Link>

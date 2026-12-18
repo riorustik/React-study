@@ -1,7 +1,7 @@
-import './Profile.css'
+import './ProfilePage.css'
 import userAvatar from './../../assets/avatar.jpg'
 
-export const Profile = () => {
+export const ProfilePage = () => {
     return (
         <main className="profile-grid">
             {/* Круг 1: Главная аватарка (просто картинка) */}

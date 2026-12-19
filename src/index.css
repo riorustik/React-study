@@ -3,13 +3,35 @@
     padding: 0;
     margin: 0;
 }
-body{
-    background-image: url("./assets/back.jpg");
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: cover;
+/*body{*/
+    /*background-image: url("./assets/back.jpg");*/
+    /*background-repeat: no-repeat;*/
+    /*background-attachment: fixed;*/
+    /*background-size: cover;*/
+/*}*/
+
+body {
+    margin: 0;
     color: #d0cece;
 }
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw; /* Жестко берем всю ширину монитора, игнорируя скроллбар */
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+
+    /* Переносим свойства фона: */
+    background-image: url("./assets/back.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 
 /*:root {*/
 /*  --text: #6b6375;*/

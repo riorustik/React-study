@@ -1,0 +1,54 @@
+.circle {
+    /* Начальные координаты для магнитного сдвига */
+    --x: 0px;
+    --y: 0px;
+
+    /* Размеры и идеальная форма круга */
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+
+    /* Центрирование иконки внутри */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: "Antonio", sans-serif;
+
+    /* Плавное движение за курсором и подсветка */
+    transform: translate(var(--x), var(--y));
+    transition: transform 0.15s ease-out, background-color 0.25s ease;
+    will-change: transform;
+}
+
+.circle:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+
+
+/* Движение и плавность применяются только к ссылкам с классом .circle */
+/*a.circle {*/
+/*    !* Задаем начальные значения переменных (по умолчанию сдвига нет) *!*/
+/*    --x: 0px;*/
+/*    --y: 0px;*/
+
+/*    !* Сдвигаем круг на значения из JS *!*/
+/*    transform: translate(var(--x), var(--y));*/
+
+/*    !* Делаем движение мягким: 0.15s — отзывчивость за мышкой, ease-out — плавное торможение *!*/
+/*    transition: transform 0.15s ease-out, background-color 0.25s ease;*/
+
+/*    !* Оптимизируем анимацию через видеокарту браузера, чтобы не было рывков *!*/
+/*    will-change: transform;*/
+/*}*/
+
+/* Легкая подсветка фона при наведении */
+/*a.circle:hover {*/
+/*    background-color: rgba(255, 255, 255, 0.3);*/
+/*}*/

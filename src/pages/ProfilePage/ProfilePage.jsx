@@ -1,28 +1,27 @@
+import React from "react";
 import styles from './ProfilePage.module.css'
-import userAvatar from './../../assets/avatar.jpg'
+import {Link} from "react-router";
+import {MagneticCircle} from "../../components/MagneticCircle/MagneticCircle.jsx";
 
 export const ProfilePage = () => {
     return (
         <main className={styles.grid}>
-            {/* Круг 1: Главная аватарка (просто картинка) */}
-            <img src={userAvatar}
+            <img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWGCTslIncFlbxIsomC7bzyUUJeorqpQSV6-5kpiPg86eLULS5SLwHAso&s=10'
                  alt='Аватар профиля'
                  className={`${styles.avatar} ${styles.circle}`}/>
 
             <div className={styles.nickname}>
-                <h1 className={styles.name}>Rustamushka</h1>
-                <p className={styles.status}>Saratov</p>
+                <h1 className={styles.name}>William James Dafoe</h1>
+                <p className={styles.status}>Your face can be stone, but your mind has to be flexible</p>
             </div>
 
-            <a href="#posts"
-               className={`${styles.posts} ${styles.circle}`}>
+            <MagneticCircle href='/ProfilePostPage' className={styles.posts}>
                 <h1> POSTS </h1>
-            </a>
+            </MagneticCircle>
 
-            <a href="#posts"
-               className={`${styles.info} ${styles.circle}`}>
-                <span className="material-symbols-outlined">INFORMATION</span>
-            </a>
+            <MagneticCircle href="#posts" className={styles.info}>
+               <span>INFORMATION</span>
+            </MagneticCircle>
         </main>
     )
 }

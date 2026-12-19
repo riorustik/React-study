@@ -1,5 +1,5 @@
 .grid {
-    background-color: #f48128;
+    /*background-color: #f48128;*/
     height: 100vh;
     padding: 50px 5% 30px 15%;
     box-sizing: border-box;
@@ -15,7 +15,6 @@
 }
 
 .circle {
-    font-family: "Antonio", sans-serif;
     width: 100%;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
@@ -36,12 +35,14 @@
     /*color: #ffffff;*/
     font-size: 46px;
     /*margin: 0 0 8px 0;*/
+    color: #d76469;
 }
 
 .status {
     /*color: rgba(255, 255, 255, 0.85);*/
-    font-size: 30px;
+    font-size: 25px;
     margin: 0;
+
 }
 
 
@@ -56,6 +57,7 @@
 /* 2. Блок с ФИО (строго под главным аватаром) */
 .nickname {
     font-family: "Antonio", sans-serif;
+    color: #c2c2c2;
     /* Занимает с 1-й по 6-ю вертикальную линию (5 колонок, чтобы длинное имя не переносилось) */
     grid-column: 1 / 6;
     /* Занимает с 3-й по 5-ю горизонтальную линию (3-й и 4-й ряды, сразу под фото) */
@@ -85,3 +87,4 @@
     margin-left: -20px;
     font-size: 40px;
 }
+

@@ -5,19 +5,30 @@ import {Post} from '../../components/Post/Post.jsx'
 export const ProfilePostPage = () => {
 
     return (
-        <div>
-            <h1 className={styles.title}>
-                My Posts
-            </h1>
-            <div>
-                <textarea></textarea>
-                <button>Add post</button>
+        <section className={styles.grid}>
+            <div className={styles.title}>
+                <h1 >
+                    Posts
+                </h1>
             </div>
-            <Post title='post 1'/>
-            <Post title='post 2'/>
-            <Post title='post 3'/>
-            <Post title='post 4'/>
+            {/*<div>*/}
+            {/*    <textarea></textarea>*/}
+            {/*    <button>Add post</button>*/}
+            {/*</div>*/}
+            <Post className={styles.post} title='post 1'/>
 
-        </div>
+                <Post className={styles.post} title='post 1'/>
+                <Post className={styles.post} title='post 2'/>
+                <Post className={styles.post} title='post 3'/>
+            <Post className={styles.post} title='post 3'/>
+            <Post className={styles.post} title='post 3'/>   <Post className={styles.post} title='post 3'/>   <Post className={styles.post} title='post 3'/>
+
+
+
+                {/*<Post title='post 4'/>*/}
+
+
+
+        </section>
     )
 }

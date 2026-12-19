@@ -1,13 +1,28 @@
 import React from "react";
 import styles from './Post.module.css'
+import {Link} from "react-router";
+
+
+let str = 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Asperiores, quae, sunt. Beatae deleniti expedita facilis impedit incidunt maiores minus nulla, repellendus sapiente. Ad blanditiis eum magnam molestiae, mollitia officiis quo!'
+
+function descriptionString (str) {
+    if(str.trim().length === 0) return '...';
+    let index = str.substring(0, 200).split('').indexOf('.');
+    return index > -1 ? str.substring(0, index+1) : '...';
+
+}
 
 export const Post = ({title}) => {
     return (
-        <div>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-RVjMDQbkP-luNRQbxaG0JoE3BsAgK7csRs1Qv36y_KnsW98b8b1m8kE&s=10"
+        <div className={styles.main}>
+            <h4>24 jule</h4>
+            <h3>{title}</h3>
+            <img src="https://live.staticflickr.com/8320/7930548534_483586062a_b.jpg"
                  alt=""
                 className={styles.post}/>
-            <h3>{title}</h3>
+            <hr/>
+            <p>{descriptionString(str)}</p>
+            <Link href="" className={styles.linkMore}>Read more</Link>
         </div>
     )
 }

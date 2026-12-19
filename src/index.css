@@ -3,7 +3,13 @@
     padding: 0;
     margin: 0;
 }
-
+body{
+    background-image: url("./assets/back.jpg");
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    color: #d0cece;
+}
 
 /*:root {*/
 /*  --text: #6b6375;*/

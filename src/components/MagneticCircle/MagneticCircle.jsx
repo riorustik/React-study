@@ -1,5 +1,5 @@
 import styles from './MagneticCircle.module.css';
-import {Link} from "react-router";
+import {Link, NavLink} from "react-router";
 
 // strength — сила притяжения (по умолчанию 6; чем больше число, тем меньше сдвиг)
 export const MagneticCircle = ({ href, className = '', strength = 6, children }) => {
@@ -28,7 +28,7 @@ export const MagneticCircle = ({ href, className = '', strength = 6, children })
     };
 
     return (
-        <Link
+        <NavLink
             to={href}
             // Объединяем базовый класс круга из этого компонента и внешний класс сетки (если передан)
             className={`${styles.circle} ${className}`}
@@ -36,7 +36,7 @@ export const MagneticCircle = ({ href, className = '', strength = 6, children })
             onMouseLeave={handleMouseLeave}
         >
             {children}
-        </Link>
+        </NavLink>
     );
 };
 

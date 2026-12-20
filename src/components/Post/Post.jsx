@@ -1,6 +1,6 @@
 import React from "react";
 import styles from './Post.module.css'
-import {Link} from "react-router";
+import {Link, NavLink} from "react-router";
 
 
 let str = 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Asperiores, quae, sunt. Beatae deleniti expedita facilis impedit incidunt maiores minus nulla, repellendus sapiente. Ad blanditiis eum magnam molestiae, mollitia officiis quo!'
@@ -22,7 +22,7 @@ export const Post = ({title}) => {
                 className={styles.post}/>
             <hr/>
             <p>{descriptionString(str)}</p>
-            <Link href="" className={styles.linkMore}>Read more</Link>
+            <NavLink href="" className={styles.linkMore}>Read more</NavLink>
         </div>
     )
 }

@@ -5,9 +5,9 @@ import {Post} from '../../components/Post/Post.jsx'
 export const ProfilePostPage = () => {
 
     return (
-        <section className={styles.grid}>
+        <main className={styles.grid}>
             <div className={styles.title}>
-                <h1 >
+                <h1>
                     Posts
                 </h1>
             </div>
@@ -15,20 +15,22 @@ export const ProfilePostPage = () => {
             {/*    <textarea></textarea>*/}
             {/*    <button>Add post</button>*/}
             {/*</div>*/}
-            <Post className={styles.post} title='post 1'/>
-
-                <Post className={styles.post} title='post 1'/>
-                <Post className={styles.post} title='post 2'/>
-                <Post className={styles.post} title='post 3'/>
-            <Post className={styles.post} title='post 3'/>
-            <Post className={styles.post} title='post 3'/>   <Post className={styles.post} title='post 3'/>   <Post className={styles.post} title='post 3'/>
-
-
-
-                {/*<Post title='post 4'/>*/}
-
-
-
-        </section>
+            <Post className={styles.post}
+                  title='post 1'/>
+            <Post className={styles.post}
+                  title='post 1'/>
+            <Post className={styles.post}
+                  title='post 2'/>
+            <Post className={styles.post}
+                  title='post 3'/>
+            <Post className={styles.post}
+                  title='post 3'/>
+            <Post className={styles.post}
+                  title='post 3'/>
+            <Post className={styles.post}
+                  title='post 3'/>
+            <Post className={styles.post}
+                  title='post 3'/>
+        </main>
     )
 }

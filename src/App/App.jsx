@@ -1,5 +1,4 @@
 import React from "react";
-import './App.css'
 import {ProfilePage} from '../pages/ProfilePage/ProfilePage.jsx'
 import {ProfilePostPage} from "../pages/ProfilePostsPage/ProfilePostPage.jsx";
 import {MessagePage} from "../pages/MessagePage/MessagePage.jsx";

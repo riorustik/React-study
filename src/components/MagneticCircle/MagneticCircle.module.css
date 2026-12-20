@@ -6,7 +6,7 @@
     /* Размеры и идеальная форма круга */
     width: auto;
     height: 100%;
-    max-width: 100%;
+    /*max-width: 100%;*/
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     overflow: hidden;

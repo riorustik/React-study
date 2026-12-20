@@ -1,17 +1,18 @@
-.main{
+.main {
     display: grid;
     grid-template-columns: 35% auto;
     height: 100vh;
     padding: 50px 15% 30px 15%;
     box-sizing: border-box;
     font-family: "Montserrat", sans-serif;
+
     h3, h2 {
         color: #d76469;
         padding: 30px 0;
     }
 }
 
-.dialogs{
+.dialogs {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -21,39 +22,13 @@
     /*border-image: linear-gradient(180deg, #ffffff, rgb(254 180 123 / 0)) 1;*/
     /*border-left: 3px solid transparent;*/
 
-    ol{
+    ul {
         list-style: none;
         padding: 0;
         margin: 0;
-
-        li{
-            height: 60px;
-            border-radius: 50px;
-            background-color: rgb(154 154 154 / 0.38);
-            padding: 10px 0;
-            padding-left: 5px;
-            font-weight: bold;
-            font-size: 18px;
-            display: flex;
-            margin-bottom: 10px;
-            align-items: center ;
-            width: 85%;
-            cursor: pointer;
-
-            img{
-                width: 50px;
-                height: 50px;
-                border-radius: 50%;
-            }
-
-            span{
-                padding-left: 10px;
-            }
-        }
     }
-
 }
 
-.chat{
+.chat {
     padding: 10px;
 }

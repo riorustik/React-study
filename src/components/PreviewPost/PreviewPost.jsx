@@ -1,5 +1,5 @@
 import React from "react";
-import styles from './Post.module.css'
+import styles from './PreviewPost.module.css'
 import {Link, NavLink} from "react-router";
 
 
@@ -12,7 +12,7 @@ function descriptionString (str) {
 
 }
 
-export const Post = ({title}) => {
+export const PreviewPost = ({title}) => {
     return (
         <div className={styles.main}>
             <h4>24 jule</h4>

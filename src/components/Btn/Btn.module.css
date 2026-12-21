@@ -1,5 +1,9 @@
 
 .btn {
+    text-decoration: none; /* Убирает подчеркивание у ссылки */
+    font: inherit;         /* Заставляет button наследовать шрифт страницы */
+    background: transparent;
+    border: none; padding: 0;
     margin-left: 30px;
     font-size: 20px;
     position: relative;

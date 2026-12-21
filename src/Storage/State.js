@@ -1,40 +1,61 @@
 import React from "react";
 
-
-const dialogsUser = [
-    {
-        id: 1,
-        name: 'Ann',
-        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf0lkusWxd0-MLzca79CPzQnXbF6nfzuUG2qOAaJF2bg&s=10'
-    },
-    {
-        id: 2,
-        name: 'Карина',
-        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT35bbUFXStneAnfhMndcukzR0oCTnqTKtrIyI3DcMp8TE-B2EnV_peCxw&s=10'
-    },
-    {
-        id: 3,
-        name: 'Ruslan',
-        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzULzUXPN1QJA_4xX4pYhrXlmxW7sJePoQkLwlZk30EOjj_ZERjrk1K7A&s=10'
-    },
-    {
-        id: 4,
-        name: 'Eric',
-        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgqx8_O29nPqdwktpnYiUSeOxKm99oO0mWER5kVKMNvA&s=10'
-    },
-];
-
-const messagesData = [
-    {
-        id: 1, message: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolor eaque est fuga maiores\n' +
-            '                        praesentium repellendus similique suscipit tenetur! Doloremque ex omnis quaerat similique.\n' +
-            '                        Dolore impedit laborum modi optio sapiente voluptatum!'
-    },
-    {id: 2, message: 'Hi'},
-]
-
 export const state = {
-    dialogsUser,
-    messagesData,
+    profilePage: {
+        posts: [
+            {
+                id: 1,
+                title: '& Lanterns (2026)',
+                date: new Date(),
+                img: 'https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmIyOTJhNWZjNWM4ODE5MWJhY2ZlZDY4YzIxNGFiNTY6ZmlsZV8wMDAwMDAwMDJjNzA4MWY0YjMzMjZmNTJjMjFiMDFkNyIsImdpem1vX2lkIjpudWxsLCJ3aWQiOm51bGwsIm9pZCI6bnVsbCwic2lkIjpudWxsLCJjcyI6bnVsbCwiZm4iOm51bGwsImNkIjpudWxsLCJ0cyI6IjIwODA4IiwicCI6InB5aSIsImNpZCI6IjEiLCJzaWciOiJjOGMxNDNhNTU3YzIzOTMwZTdiYTg2YTEwOGY3NmZjM2M2ZTczM2NiNzU1ODkzZjIyN2ZmNTQwNWM1MTlhYmEzIiwidiI6IjAiLCJjZG4iOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0=',
+                description: '«Фонари» — детектив, в котором супергероика не спешит выходить на первый план',
+                text: '',
+            },
+            {
+                id: 2,
+                title: '& Fallout (2024)',
+                date: new Date(),
+                img: 'https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmIyOTJlOWM2ZGRjODE5MTg4NTQ3YzViMDVhMzIxOTQ6ZmlsZV8wMDAwMDAwMDZhZTQ3MWY0OWI2OTZjNDExZWJkZjQ4YSIsImdpem1vX2lkIjpudWxsLCJ3aWQiOm51bGwsIm9pZCI6bnVsbCwic2lkIjpudWxsLCJjcyI6bnVsbCwiZm4iOm51bGwsImNkIjpudWxsLCJ0cyI6IjIwODA4IiwicCI6InB5aSIsImNpZCI6IjEiLCJzaWciOiIzNzI0Y2FiNGQ4MDZmZDhiOWI1ZDExMjE0Yjg5NmY5YTY3YTkyMTdjZDBhNzBhMjk5Y2FhZDMxNzNkM2M4ZmExIiwidiI6IjAiLCJjZG4iOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0=',
+                description: '«Фонари» — детектив, в котором супергероика не спешит выходить на первый план',
+                text: '',
+            },
+        ]
 
+    },
+    messagePage: {
+        dialogsUser: [
+            {
+                id: 1,
+                name: 'Ann',
+                img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf0lkusWxd0-MLzca79CPzQnXbF6nfzuUG2qOAaJF2bg&s=10',
+            },
+            {
+                id: 2,
+                name: 'Карина',
+                img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT35bbUFXStneAnfhMndcukzR0oCTnqTKtrIyI3DcMp8TE-B2EnV_peCxw&s=10',
+            },
+            {
+                id: 3,
+                name: 'Ruslan',
+                img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzULzUXPN1QJA_4xX4pYhrXlmxW7sJePoQkLwlZk30EOjj_ZERjrk1K7A&s=10',
+            },
+            {
+                id: 4,
+                name: 'Eric',
+                img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgqx8_O29nPqdwktpnYiUSeOxKm99oO0mWER5kVKMNvA&s=10',
+            },
+        ],
+        messagesData: [
+            {
+                id: 1,
+                message: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolor eaque est fuga maiores\n' +
+                    '                        praesentium repellendus similique suscipit tenetur! Doloremque ex omnis quaerat similique.\n' +
+                    '                        Dolore impedit laborum modi optio sapiente voluptatum!'
+            },
+            {
+                id: 2,
+                message: 'Hi',
+            },
+        ]
+    },
 }

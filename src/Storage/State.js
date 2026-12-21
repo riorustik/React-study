@@ -1,4 +1,5 @@
 import React from "react";
+import {render} from "../render.jsx";
 
 export const addNewPost = (obj) =>{
     const date = new Date(); // 21 декабря 2026
@@ -14,6 +15,8 @@ export const addNewPost = (obj) =>{
         description: '«Фонари» — детектив, в котором супергероика не спешит выходить на первый план',
         text: '',
     });
+
+    render(state, addNewPost);
 }
 
 // fullDate

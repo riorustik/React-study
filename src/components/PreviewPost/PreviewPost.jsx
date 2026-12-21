@@ -8,10 +8,10 @@ function descriptionString(str) {
     return index > -1 ? str.substring(0, index + 1) : '...';
 }
 
-export const PreviewPost = ({title, description, img}) => {
+export const PreviewPost = ({title, description, img, date}) => {
     return (
         <div className={styles.main}>
-            <h4>24 jule</h4>
+            <h4>{date}</h4>
             <h3>{title}</h3>
             <img src={img}
                  alt=""

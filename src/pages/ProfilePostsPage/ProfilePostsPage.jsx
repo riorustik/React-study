@@ -18,22 +18,8 @@ export const ProfilePostsPage = ({posts}) => {
             {posts.map(item => <PreviewPost title={item.title}
                                             key={item.id}
                                             img={item.img}
-                                            description={item.description}/>)}
-
-            {/*<PreviewPost className={styles.post}*/}
-            {/*             title='post 1'/>*/}
-            {/*<PreviewPost className={styles.post}*/}
-            {/*             title='post 2'/>*/}
-            {/*<PreviewPost className={styles.post}*/}
-            {/*             title='post 3'/>*/}
-            {/*<PreviewPost className={styles.post}*/}
-            {/*             title='post 3'/>*/}
-            {/*<PreviewPost className={styles.post}*/}
-            {/*             title='post 3'/>*/}
-            {/*<PreviewPost className={styles.post}*/}
-            {/*             title='post 3'/>*/}
-            {/*<PreviewPost className={styles.post}*/}
-            {/*             title='post 3'/>*/}
+                                            description={item.description}
+                                            date={item.date}/>)}
         </main>
     )
 }

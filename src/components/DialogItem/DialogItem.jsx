@@ -2,11 +2,11 @@ import styles from './DialogItem.module.css'
 import {NavLink} from "react-router";
 import React from "react";
 
-export const DialogItem = ({name, img}) => {
+export const DialogItem = ({id, name, img}) => {
 
     return (
         <li>
-            <NavLink to='/MessagePage/dialog-1'
+            <NavLink to={`/MessagePage/dialog-${id}`}
                      className={({isActive}) =>
                          isActive ? `${styles.link} ${styles.active}` : styles.link
                      }>

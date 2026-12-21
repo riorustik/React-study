@@ -4,6 +4,7 @@ import {ProfilePostsPage} from "../pages/ProfilePostsPage/ProfilePostsPage.jsx";
 import {MessagePage} from "../pages/MessagePage/MessagePage.jsx";
 import {NavBar} from "./../components/NavBar/NavBar.jsx";
 import {BrowserRouter, Route, Routes} from "react-router";
+import {ProfileNewPostPage} from "../pages/ProfileNewPostPage/ProfileNewPostPage.jsx";
 
 function App({state}) {
     return (
@@ -18,6 +19,8 @@ function App({state}) {
                 {/*       element={<MessagePage dialogsUser={state.dialogsUser} messagesData={state.messagesData}/>}/>*/}
                 <Route path='/ProfilePostsPage'
                        element={<ProfilePostsPage/>}/>
+                <Route path='/ProfileNewPostPage'
+                       element={<ProfileNewPostPage/>}/>
             </Routes>
         </BrowserRouter>
     )

@@ -1,0 +1,92 @@
+.main{
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 70%;
+    height: 150px;
+    font-family: "Antonio", sans-serif;
+}
+
+.textareaModern {
+    font-size: 20px;
+    box-sizing: border-box;
+    width: 70%;
+    min-height: 310px;
+    max-height: 500px; /* Ограничиваем высоту, чтобы скроллбар точно появлялся */
+    padding: 12px 16px;
+
+    font-family: Montserrat;
+    line-height: 1.5;
+    color: #ffffff;
+
+    background-color: rgb(255 255 255 / 0.33);
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    /* --- Стилизация скроллбара для Firefox --- */
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+.input{
+    width: 50%;
+    height: 50px;
+    color: white;
+    background-color: rgb(255 255 255 / 0.33);
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.textareaModern::placeholder {
+    color: #9ca3af;
+}
+
+.textareaModern:hover {
+    border-color: #9ca3af;
+}
+
+.textareaModern:focus, .input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* --- Стилизация скроллбара для Chrome, Edge, Safari --- */
+.textareaModern::-webkit-scrollbar {
+    width: 10px; /* Общая ширина области скроллбара с учетом будущих отступов */
+}
+
+.textareaModern::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 6px; /* Отступ сверху и снизу, чтобы бегунок не заезжал на скругления углов */
+}
+
+.textareaModern::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 999px;
+    /* Трюк для создания визуального отступа от правого края рамки */
+    border: 3px solid transparent;
+    background-clip: content-box;
+}
+
+.textareaModern::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+}
+
+/* Убираем некрасивый серый квадратик в правом нижнем углу, где встречаются скролл и уголок resize */
+.textareaModern::-webkit-scrollbar-corner {
+    background: transparent;
+}

@@ -2,6 +2,7 @@ import React from "react";
 import styles from './ProfilePage.module.css'
 import {Link} from "react-router";
 import {MagneticCircle} from "../../components/MagneticCircle/MagneticCircle.jsx";
+import {ProfileNewPostPage} from "../ProfileNewPostPage/ProfileNewPostPage.jsx";
 
 export const ProfilePage = () => {
     return (
@@ -19,7 +20,7 @@ export const ProfilePage = () => {
                 <h1> POSTS </h1>
             </MagneticCircle>
 
-            <MagneticCircle href='/ProfilePostsPage' className={styles.addPost}>
+            <MagneticCircle href='/ProfileNewPostPage' className={styles.addPost}>
                 <h1> add post </h1>
             </MagneticCircle>
 

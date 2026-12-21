@@ -14,11 +14,12 @@ function App({state}) {
                 <Route path='/ProfilePage'
                        element={<ProfilePage/>}/>
                 <Route path='/MessagePage/:dialogId?'
-                       element={<MessagePage dialogsUser={state.dialogsUser} messagesData={state.messagesData}/>}/>
+                       element={<MessagePage dialogsUser={state.messagePage.dialogsUser}
+                                             messagesData={state.messagePage.messagesData}/>}/>
                 {/*<Route path="/MessagePage/:id"*/}
                 {/*       element={<MessagePage dialogsUser={state.dialogsUser} messagesData={state.messagesData}/>}/>*/}
                 <Route path='/ProfilePostsPage'
-                       element={<ProfilePostsPage/>}/>
+                       element={<ProfilePostsPage posts={state.profilePage.posts}/>}/>
                 <Route path='/ProfileNewPostPage'
                        element={<ProfileNewPostPage/>}/>
             </Routes>

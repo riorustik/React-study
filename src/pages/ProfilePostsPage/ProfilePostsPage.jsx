@@ -5,7 +5,7 @@ import {Link, NavLink} from "react-router";
 import {ProfileNewPostPage} from "../ProfileNewPostPage/ProfileNewPostPage.jsx";
 import {Btn} from "../../components/Btn/Btn.jsx";
 
-export const ProfilePostsPage = () => {
+export const ProfilePostsPage = ({posts}) => {
 
     return (
         <main className={styles.grid}>
@@ -15,27 +15,25 @@ export const ProfilePostsPage = () => {
                 </h1>
                 <Btn href='/ProfileNewPostPage'/>
             </div>
+            {posts.map(item => <PreviewPost title={item.title}
+                                            key={item.id}
+                                            img={item.img}
+                                            description={item.description}/>)}
 
-            {/*<div>*/}
-            {/*    <textarea></textarea>*/}
-            {/*    <button>Add post</button>*/}
-            {/*</div>*/}
-            <PreviewPost className={styles.post}
-                         title='post 1'/>
-            <PreviewPost className={styles.post}
-                         title='post 1'/>
-            <PreviewPost className={styles.post}
-                         title='post 2'/>
-            <PreviewPost className={styles.post}
-                         title='post 3'/>
-            <PreviewPost className={styles.post}
-                         title='post 3'/>
-            <PreviewPost className={styles.post}
-                         title='post 3'/>
-            <PreviewPost className={styles.post}
-                         title='post 3'/>
-            <PreviewPost className={styles.post}
-                         title='post 3'/>
+            {/*<PreviewPost className={styles.post}*/}
+            {/*             title='post 1'/>*/}
+            {/*<PreviewPost className={styles.post}*/}
+            {/*             title='post 2'/>*/}
+            {/*<PreviewPost className={styles.post}*/}
+            {/*             title='post 3'/>*/}
+            {/*<PreviewPost className={styles.post}*/}
+            {/*             title='post 3'/>*/}
+            {/*<PreviewPost className={styles.post}*/}
+            {/*             title='post 3'/>*/}
+            {/*<PreviewPost className={styles.post}*/}
+            {/*             title='post 3'/>*/}
+            {/*<PreviewPost className={styles.post}*/}
+            {/*             title='post 3'/>*/}
         </main>
     )
 }

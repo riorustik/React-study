@@ -10,7 +10,11 @@ export const ProfilePostsPage = () => {
                 <h1>
                     Posts
                 </h1>
+                <div className={`${styles.btn} ${styles.btnOne} `}>
+                    <span>ADD POST</span>
+                </div>
             </div>
+
             {/*<div>*/}
             {/*    <textarea></textarea>*/}
             {/*    <button>Add post</button>*/}

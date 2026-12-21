@@ -19,6 +19,10 @@ export const ProfilePage = () => {
                 <h1> POSTS </h1>
             </MagneticCircle>
 
+            <MagneticCircle href='/ProfilePostsPage' className={styles.addPost}>
+                <h1> add post </h1>
+            </MagneticCircle>
+
             <MagneticCircle href="#posts" className={styles.info}>
                <span>INFORMATION</span>
             </MagneticCircle>

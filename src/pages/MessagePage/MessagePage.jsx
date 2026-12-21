@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './MessagePage.module.css'
 import {DialogItem} from "../../components/DialogItem/DialogItem.jsx";
+import {MessageItem} from "../../components/MessageItem/MessageItem.jsx";
 
 
 const dialogsUser = [
@@ -54,7 +55,7 @@ export const MessagePage = () => {
                 <h2>Chat</h2>
                 <div>
                     {dialogsUser.length > 0
-                        ? messagesData.map(item => <p>{item.message}</p>)
+                        ? messagesData.map(item => <MessageItem message={item.message}/>)
                         : 'Сообщений нет!'}
                 </div>
             </div>

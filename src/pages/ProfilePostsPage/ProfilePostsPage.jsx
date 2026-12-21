@@ -1,6 +1,9 @@
 import React from "react";
 import styles from './ProfilePostsPage.module.css'
 import {PreviewPost} from '../../components/PreviewPost/PreviewPost.jsx'
+import {Link, NavLink} from "react-router";
+import {ProfileNewPostPage} from "../ProfileNewPostPage/ProfileNewPostPage.jsx";
+import {Btn} from "../../components/Btn/Btn.jsx";
 
 export const ProfilePostsPage = () => {
 
@@ -10,9 +13,7 @@ export const ProfilePostsPage = () => {
                 <h1>
                     Posts
                 </h1>
-                <div className={`${styles.btn} ${styles.btnOne} `}>
-                    <span>ADD POST</span>
-                </div>
+                <Btn href='/ProfileNewPostPage'/>
             </div>
 
             {/*<div>*/}

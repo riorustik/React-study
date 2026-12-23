@@ -1,5 +1,8 @@
-import React from "react";
-import {render} from "../render.jsx";
+let appRender = null;
+
+export const subscriber = (observer) => {
+    appRender = observer;
+}
 
 export const addNewPost = () =>{
     const date = new Date(); // 21 декабря 2026
@@ -16,7 +19,7 @@ export const addNewPost = () =>{
         text: '',
     });
 
-    render(state);
+    appRender(state);
 }
 
 // fullDate
@@ -40,9 +43,11 @@ export const addNewPost = () =>{
 
 export const onChangeTitle = (title) =>{
     state.profilePage.onChangeTitleText = title;
-    render(state);
+    appRender(state);
 
 }
+
+
 
 
 export const state = {

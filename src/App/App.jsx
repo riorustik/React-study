@@ -5,7 +5,6 @@ import {MessagePage} from "../pages/MessagePage/MessagePage.jsx";
 import {NavBar} from "./../components/NavBar/NavBar.jsx";
 import {BrowserRouter, Route, Routes} from "react-router";
 import {ProfileNewPostPage} from "../pages/ProfileNewPostPage/ProfileNewPostPage.jsx";
-import {onChangeTitle} from "../Storage/State.js";
 
 function App({state, funcAddNewPost, funcOnChangeTitle}) {
     return (

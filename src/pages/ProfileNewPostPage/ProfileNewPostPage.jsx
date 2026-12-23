@@ -2,17 +2,16 @@ import styles from './ProfileNewPostPage.module.css';
 import {Btn} from "../../components/Btn/Btn.jsx";
 import React from "react";
 
-export const ProfileNewPostPage = ({funcAddNewPost, funcOnChangeTitle, valueTitle}) => {
+export const ProfileNewPostPage = ({dispatch, valueTitle}) => {
 
     let newPostText = React.createRef()
 
     const addPost = () => {
-        funcAddNewPost()
+        dispatch({type: "ADD-POST",})
     }
 
     const onChangeTitle = () => {
-        console.log(newPostText.current.value)
-        funcOnChangeTitle(newPostText.current.value)
+        dispatch({type: "ON-CHANGE-TITLE", title: newPostText.current.value})
     }
 
     return (

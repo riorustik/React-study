@@ -11,7 +11,7 @@ const root = createRoot(document.getElementById('root'))
 export const render = (state) => {
     root.render(
         <StrictMode>
-            <App state={state} funcAddNewPost={store.addNewPost.bind(store)} funcOnChangeTitle={store.onChangeTitle.bind(store)}/>
+            <App state={state} dispatch={store.dispatch.bind(store)}/>
         </StrictMode>,
     )
 }

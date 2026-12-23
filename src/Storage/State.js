@@ -69,27 +69,33 @@ export const store = {
         this.appRender = observer;
     },
 
-    addNewPost() {
-        const date = new Date(); // 21 декабря 2026
-        const formatted = date
-            .toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})
-            .toUpperCase();
 
-        this.state.profilePage.posts.push({
-            id: 555,
-            title: this.state.profilePage.onChangeTitleText,
-            date: formatted,
-            img: 'https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmIyOTJhNWZjNWM4ODE5MWJhY2ZlZDY4YzIxNGFiNTY6ZmlsZV8wMDAwMDAwMDJjNzA4MWY0YjMzMjZmNTJjMjFiMDFkNyIsImdpem1vX2lkIjpudWxsLCJ3aWQiOm51bGwsIm9pZCI6bnVsbCwic2lkIjpudWxsLCJjcyI6bnVsbCwiZm4iOm51bGwsImNkIjpudWxsLCJ0cyI6IjIwODA4IiwicCI6InB5aSIsImNpZCI6IjEiLCJzaWciOiJjOGMxNDNhNTU3YzIzOTMwZTdiYTg2YTEwOGY3NmZjM2M2ZTczM2NiNzU1ODkzZjIyN2ZmNTQwNWM1MTlhYmEzIiwidiI6IjAiLCJjZG4iOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0=',
-            description: '«Фонари» — детектив, в котором супергероика не спешит выходить на первый план',
-            text: '',
-        });
+    dispatch(action) {
+        switch (action.type) {
+            case 'ADD-POST': {
+                const date = new Date(); // 21 декабря 2026
+                const formatted = date
+                    .toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})
+                    .toUpperCase();
 
-        this.appRender(this.state);
-    },
+                this.state.profilePage.posts.push({
+                    id: 555,
+                    title: this.state.profilePage.onChangeTitleText,
+                    date: formatted,
+                    img: 'https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmIyOTJhNWZjNWM4ODE5MWJhY2ZlZDY4YzIxNGFiNTY6ZmlsZV8wMDAwMDAwMDJjNzA4MWY0YjMzMjZmNTJjMjFiMDFkNyIsImdpem1vX2lkIjpudWxsLCJ3aWQiOm51bGwsIm9pZCI6bnVsbCwic2lkIjpudWxsLCJjcyI6bnVsbCwiZm4iOm51bGwsImNkIjpudWxsLCJ0cyI6IjIwODA4IiwicCI6InB5aSIsImNpZCI6IjEiLCJzaWciOiJjOGMxNDNhNTU3YzIzOTMwZTdiYTg2YTEwOGY3NmZjM2M2ZTczM2NiNzU1ODkzZjIyN2ZmNTQwNWM1MTlhYmEzIiwidiI6IjAiLCJjZG4iOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0=',
+                    description: '«Фонари» — детектив, в котором супергероика не спешит выходить на первый план',
+                    text: '',
+                });
 
-    onChangeTitle(title) {
-        this.state.profilePage.onChangeTitleText = title;
-        this.appRender(this.state);
+                this.appRender(this.state);
+            }
+                break;
+            case 'ON-CHANGE-TITLE': {
+                this.state.profilePage.onChangeTitleText = action.title;
+                this.appRender(this.state);
+            }
+                break;
+        }
     }
 }
 

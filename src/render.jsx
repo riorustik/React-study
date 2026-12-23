@@ -3,12 +3,15 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './assets/Fonts.css'
 import App from './App/App.jsx'
+import {onChangeTitle, addNewPost} from "./Storage/State.js";
 
 
-export const render = (state, addNewPost) => {
-    createRoot(document.getElementById('root')).render(
+const root = createRoot(document.getElementById('root'))
+
+export const render = (state) => {
+    root.render(
         <StrictMode>
-            <App state={state} funcAddNewPost={addNewPost}/>
+            <App state={state} funcAddNewPost={addNewPost} funcOnChangeTitle={onChangeTitle}/>
         </StrictMode>,
     )
 }

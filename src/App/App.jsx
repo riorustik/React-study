@@ -5,8 +5,9 @@ import {MessagePage} from "../pages/MessagePage/MessagePage.jsx";
 import {NavBar} from "./../components/NavBar/NavBar.jsx";
 import {BrowserRouter, Route, Routes} from "react-router";
 import {ProfileNewPostPage} from "../pages/ProfileNewPostPage/ProfileNewPostPage.jsx";
+import {onChangeTitle} from "../Storage/State.js";
 
-function App({state, funcAddNewPost}) {
+function App({state, funcAddNewPost, funcOnChangeTitle}) {
     return (
         <BrowserRouter>
             <NavBar/>
@@ -23,7 +24,9 @@ function App({state, funcAddNewPost}) {
                 <Route path='/ProfilePostsPage'
                        element={<ProfilePostsPage posts={state.profilePage.posts}/>}/>
                 <Route path='/ProfileNewPostPage'
-                       element={<ProfileNewPostPage funcAddNewPost={funcAddNewPost}/>}/>
+                       element={<ProfileNewPostPage funcAddNewPost={funcAddNewPost}
+                                                    funcOnChangeTitle={funcOnChangeTitle}
+                                                    valueTitle={state.profilePage.onChangeTitleText}/>}/>
             </Routes>
         </BrowserRouter>
     )

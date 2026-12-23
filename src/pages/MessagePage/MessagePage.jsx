@@ -2,9 +2,18 @@ import React from 'react';
 import styles from './MessagePage.module.css'
 import {DialogItem} from "../../components/DialogItem/DialogItem.jsx";
 import {MessageItem} from "../../components/MessageItem/MessageItem.jsx";
+import {Btn} from "../../components/Btn/Btn.jsx";
+import {changeMessageAction, addMessageAction} from "../../Storage/State.js";
 
 
-export const MessagePage = ({dialogsUser, messagesData}) => {
+export const MessagePage = ({dialogsUser, messagesData, dispatch, valueMessage}) => {
+    let newMessageText = React.createRef()
+
+    const addMessage = () => dispatch(addMessageAction())
+
+    const onChangeMessage = () => dispatch(changeMessageAction(newMessageText.current.value))
+
+
     return (
         <main className={styles.main}>
             <div className={styles.dialogs}>
@@ -21,11 +30,17 @@ export const MessagePage = ({dialogsUser, messagesData}) => {
             </div>
             <div className={styles.chat}>
                 <h2>Chat</h2>
-                <div>
-                    {messagesData.length > 0
-                        ? messagesData.map(item => <MessageItem key={item.id}
-                                                                message={item.message}/>)
-                        : 'Сообщений нет!'}
+                <div className={styles.ss}>
+                    <div>
+                        {messagesData.length > 0
+                            ? messagesData.map(item => <MessageItem key={item.id}
+                                                                    message={item.message}/>)
+                            : 'Сообщений нет!'}
+                    </div>
+                    <div className={styles.addMessage}>
+                        <textarea ref={newMessageText} onChange={onChangeMessage}  className={styles.textareaModern} value={valueMessage}/>
+                        <Btn onClick={addMessage}/>
+                    </div>
                 </div>
             </div>
         </main>

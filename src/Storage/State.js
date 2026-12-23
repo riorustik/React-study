@@ -1,8 +1,8 @@
-const type = {
-    addPost: 'ADD-POST', changeTitle: 'ON-CHANGE-TITLE', addMessage: 'ADD-MESSAGE', changeMessage: 'ON-CHANGE_MESSAGE',
-}
+import {reducerPost} from "./reducerPost.js";
+import {reducerMessages} from "./reducerMessages.js";
 
 export const store = {
+    appRender: null,
     state: {
         profilePage: {
             onChangeTitleText: '',
@@ -54,82 +54,13 @@ export const store = {
         return this.state;
     },
 
-    appRender: null,
-
     subscriber(observer) {
         this.appRender = observer;
     },
 
-
     dispatch(action) {
-        switch (action.type) {
-            case type.addPost: {
-                const date = new Date(); // 21 декабря 2026
-                const formatted = date
-                    .toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})
-                    .toUpperCase();
-
-                this.state.profilePage.posts.push({
-                    id: 555,
-                    title: this.state.profilePage.onChangeTitleText,
-                    date: formatted,
-                    img: 'https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmIyOTJhNWZjNWM4ODE5MWJhY2ZlZDY4YzIxNGFiNTY6ZmlsZV8wMDAwMDAwMDJjNzA4MWY0YjMzMjZmNTJjMjFiMDFkNyIsImdpem1vX2lkIjpudWxsLCJ3aWQiOm51bGwsIm9pZCI6bnVsbCwic2lkIjpudWxsLCJjcyI6bnVsbCwiZm4iOm51bGwsImNkIjpudWxsLCJ0cyI6IjIwODA4IiwicCI6InB5aSIsImNpZCI6IjEiLCJzaWciOiJjOGMxNDNhNTU3YzIzOTMwZTdiYTg2YTEwOGY3NmZjM2M2ZTczM2NiNzU1ODkzZjIyN2ZmNTQwNWM1MTlhYmEzIiwidiI6IjAiLCJjZG4iOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0=',
-                    description: '«Фонари» — детектив, в котором супергероика не спешит выходить на первый план',
-                    text: '',
-                });
-
-                this.appRender(this.state);
-            }
-                break;
-            case type.changeTitle: {
-                this.state.profilePage.onChangeTitleText = action.title;
-                this.appRender(this.state);
-            }
-                break;
-            case type.addMessage: {
-                const date = new Date(); // 21 декабря 2026
-                const formatted = date
-                    .toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})
-                    .toUpperCase();
-
-                this.state.messagePage.messagesData.push({
-                    id: 555, date: formatted, message: this.state.messagePage.onChangeMessage,
-                });
-
-                this.appRender(this.state);
-            }
-                break;
-            case type.changeMessage: {
-                this.state.messagePage.onChangeMessage = action.message;
-                this.appRender(this.state);
-            }
-                break;
-        }
+        this.state.profilePage = reducerPost(this.state.profilePage, action);
+        this.state.messagePage = reducerMessages(this.state.messagePage, action)
+        this.appRender(this.state);
     }
 }
-
-
-export const addPostAction = () => ({type: type.addPost})
-export const changeTitleAction = (title) => ({type: type.changeTitle, title});
-
-export const addMessageAction = () => ({type: type.addMessage})
-export const changeMessageAction = (message) => ({type: type.changeMessage, message});
-
-// fullDate
-// const now = new Date();
-//
-// // Пример 1: ДД.ММ.ГГГГ (21.12.2026)
-// console.log(now.toLocaleDateString('ru-RU'));
-//
-// // Пример 2: Гибкая настройка через опции
-// const formatted = new Intl.DateTimeFormat('ru-RU', {
-//     day: 'numeric',      // '2-digit' для 05, 'numeric' для 5
-//     month: 'long',       // 'long' (декабря), 'short' (дек.), '2-digit' (12)
-//     year: 'numeric',     // 'numeric' (2026), '2-digit' (26)
-//     hour: '2-digit',
-//     minute: '2-digit',
-//     timeZone: 'Europe/Moscow' // Можно жестко задать часовой пояс
-// }).format(now);
-//
-// console.log(formatted); // "21 декабря 2026 г. в 20:13"
-//

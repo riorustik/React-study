@@ -17,7 +17,9 @@ function App({state, dispatch}) {
                        element={<ProfilePage/>}/>
                 <Route path='/MessagePage/:dialogId?'
                        element={<MessagePage dialogsUser={state.messagePage.dialogsUser}
-                                             messagesData={state.messagePage.messagesData}/>}/>
+                                             messagesData={state.messagePage.messagesData}
+                                             dispatch={dispatch}
+                                             valueMessage={state.messagePage.onChangeMessage}/>}/>
                 {/*<Route path="/MessagePage/:id"*/}
                 {/*       element={<MessagePage dialogsUser={state.dialogsUser} messagesData={state.messagesData}/>}/>*/}
                 <Route path='/ProfilePostsPage'

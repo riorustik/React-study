@@ -1,18 +1,15 @@
 import styles from './ProfileNewPostPage.module.css';
 import {Btn} from "../../components/Btn/Btn.jsx";
 import React from "react";
+import {addPostAction, changeTitleAction} from "../../Storage/State.js";
 
 export const ProfileNewPostPage = ({dispatch, valueTitle}) => {
 
     let newPostText = React.createRef()
 
-    const addPost = () => {
-        dispatch({type: "ADD-POST",})
-    }
+    const addPost = () => dispatch(addPostAction())
 
-    const onChangeTitle = () => {
-        dispatch({type: "ON-CHANGE-TITLE", title: newPostText.current.value})
-    }
+    const onChangeTitle = () => dispatch(changeTitleAction(newPostText.current.value))
 
     return (
         <main className={styles.main}>

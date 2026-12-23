@@ -3,15 +3,14 @@ import styles from './MessagePage.module.css'
 import {DialogItem} from "../../components/DialogItem/DialogItem.jsx";
 import {MessageItem} from "../../components/MessageItem/MessageItem.jsx";
 import {Btn} from "../../components/Btn/Btn.jsx";
-import {changeMessageAction, addMessageAction} from "../../Storage/State.js";
+import {changeMessageAction, addMessageAction} from "../../Storage/reducerMessages.js";
 
 
 export const MessagePage = ({dialogsUser, messagesData, dispatch, valueMessage}) => {
-    let newMessageText = React.createRef()
 
     const addMessage = () => dispatch(addMessageAction())
 
-    const onChangeMessage = () => dispatch(changeMessageAction(newMessageText.current.value))
+    const onChangeMessage = (event) => dispatch(changeMessageAction(event.currentTarget.value))
 
 
     return (
@@ -38,7 +37,7 @@ export const MessagePage = ({dialogsUser, messagesData, dispatch, valueMessage})
                             : 'Сообщений нет!'}
                     </div>
                     <div className={styles.addMessage}>
-                        <textarea ref={newMessageText} onChange={onChangeMessage}  className={styles.textareaModern} value={valueMessage}/>
+                        <textarea onChange={onChangeMessage}  className={styles.textareaModern} value={valueMessage}/>
                         <Btn onClick={addMessage}/>
                     </div>
                 </div>

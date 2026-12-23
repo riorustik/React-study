@@ -11,6 +11,8 @@ function App({state, funcAddNewPost}) {
         <BrowserRouter>
             <NavBar/>
             <Routes>
+                <Route path='/'
+                       element={<ProfilePage/>}/>
                 <Route path='/ProfilePage'
                        element={<ProfilePage/>}/>
                 <Route path='/MessagePage/:dialogId?'

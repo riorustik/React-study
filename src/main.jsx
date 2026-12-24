@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './assets/Fonts.css'
 import App from './App/App.jsx'
-import {store} from "./Storage/State.js";
+import {store} from "./Storage/reduxStore.js";
 
 
 const root = createRoot(document.getElementById('root'))
@@ -18,4 +18,4 @@ export const render = (state) => {
 
 render(store.getState());
 
-store.subscriber(render)
+store.subscribe(() => render(store.getState()));

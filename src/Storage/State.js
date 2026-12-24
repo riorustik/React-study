@@ -54,7 +54,7 @@ export const store = {
         return this.state;
     },
 
-    subscriber(observer) {
+    subscribe(observer) {
         this.appRender = observer;
     },
 

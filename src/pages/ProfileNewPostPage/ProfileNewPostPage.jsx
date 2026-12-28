@@ -1,13 +1,12 @@
 import styles from './ProfileNewPostPage.module.css';
 import {Btn} from "../../components/Btn/Btn.jsx";
 import React from "react";
-import {addPostAction, changeTitleAction} from "../../Storage/reducerPost.js";
 
-export const ProfileNewPostPage = ({dispatch, valueTitle}) => {
+export const ProfileNewPostPage = ({updateChangeTitle, updatePost, valueTitle}) => {
 
-    const addPost = () => dispatch(addPostAction())
+    const addPost = () => updatePost()
 
-    const onChangeTitle = (event) => dispatch(changeTitleAction(event.currentTarget.value))
+    const onChangeTitle = (event) => updateChangeTitle(event.currentTarget.value)
 
     return (
         <main className={styles.main}>

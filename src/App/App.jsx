@@ -5,6 +5,9 @@ import {MessagePage} from "../pages/MessagePage/MessagePage.jsx";
 import {NavBar} from "./../components/NavBar/NavBar.jsx";
 import {BrowserRouter, Route, Routes} from "react-router";
 import {ProfileNewPostPage} from "../pages/ProfileNewPostPage/ProfileNewPostPage.jsx";
+import {ContainerProfilePostsPage} from "../pages/ProfilePostsPage/ContainerProfilePostsPage.jsx";
+import {ContainerProfileNewPostPage} from "../pages/ProfileNewPostPage/ContainerProfileNewPostPage.jsx";
+import {ContainerMessagePage} from "../pages/MessagePage/ContainerMessagePage.jsx";
 
 function App({state, dispatch}) {
     return (
@@ -16,16 +19,12 @@ function App({state, dispatch}) {
                 <Route path='/ProfilePage'
                        element={<ProfilePage/>}/>
                 <Route path='/MessagePage/:dialogId?'
-                       element={<MessagePage dialogsUser={state.messagePage.dialogsUser}
-                                             messagesData={state.messagePage.messagesData}
-                                             dispatch={dispatch}
-                                             valueMessage={state.messagePage.onChangeMessage}/>}/>
-                {/*<Route path="/MessagePage/:id"*/}
-                {/*       element={<MessagePage dialogsUser={state.dialogsUser} messagesData={state.messagesData}/>}/>*/}
+                       element={<ContainerMessagePage state={state.messagePage}
+                                             dispatch={dispatch}/>}/>
                 <Route path='/ProfilePostsPage'
-                       element={<ProfilePostsPage posts={state.profilePage.posts}/>}/>
+                       element={<ContainerProfilePostsPage posts={state.profilePage.posts}/>}/>
                 <Route path='/ProfileNewPostPage'
-                       element={<ProfileNewPostPage dispatch={dispatch}
+                       element={<ContainerProfileNewPostPage dispatch={dispatch}
                                                     valueTitle={state.profilePage.onChangeTitleText}/>}/>
             </Routes>
         </BrowserRouter>

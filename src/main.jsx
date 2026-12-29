@@ -1,17 +1,23 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import {StrictMode} from 'react'
+import {createRoot} from 'react-dom/client'
 import './index.css'
 import './assets/Fonts.css'
 import App from './App/App.jsx'
 import {store} from "./Storage/reduxStore.js";
+import {Provider} from "react-redux";
+import {BrowserRouter} from "react-router";
 
 
 const root = createRoot(document.getElementById('root'))
 
-export const render = (state) => {
+export const render = () => {
     root.render(
         <StrictMode>
-            <App state={state} dispatch={store.dispatch.bind(store)}/>
+            <BrowserRouter>
+                <Provider store={store}>
+                    <App/>
+                </Provider>
+            </BrowserRouter>
         </StrictMode>,
     )
 }

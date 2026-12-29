@@ -29,7 +29,9 @@ export const reducerPost = (state = initialState, action) => {
                 .toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})
                 .toUpperCase();
 
-            state.posts.push({
+            let stateCopy = structuredClone(state)
+
+            stateCopy.posts.push({
                 id: 555,
                 title: state.onChangeTitleText,
                 date: formatted,
@@ -38,11 +40,12 @@ export const reducerPost = (state = initialState, action) => {
                 text: '',
             });
 
-            return state
+            return stateCopy
         }
         case type.changeTitle: {
-            state.onChangeTitleText = action.title;
-            return state
+            let stateCopy = {...state}
+            stateCopy.onChangeTitleText = action.title;
+            return stateCopy
         }
         default:
             return state;

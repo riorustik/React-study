@@ -24,7 +24,8 @@ const initialState = {
     messagesData: [{
         id: 1,
         date: '24 jul',
-        message: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolor eaque est fuga maiores\n' + '                        praesentium repellendus similique suscipit tenetur! Doloremque ex omnis quaerat similique.\n' + '                        Dolore impedit laborum modi optio sapiente voluptatum!'
+        message: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolor eaque est fuga maiores\n' + '                        praesentium repellendus similique suscipit tenetur! Doloremque ex omnis quaerat similique.\n' +
+            'Dolore impedit laborum modi optio sapiente voluptatum!'
     }, {
         id: 2, date: '24 jul', message: 'Hi',
     },]
@@ -38,14 +39,17 @@ export const reducerMessages = (state = initialState, action) => {
                 .toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})
                 .toUpperCase();
 
-            state.messagesData.push({
+            let stateCopy = structuredClone(state)
+
+            stateCopy.messagesData.push({
                 id: 555, date: formatted, message: state.onChangeMessage,
             });
-            return state;
+            return stateCopy;
         }
         case type.changeMessage: {
-            state.onChangeMessage = action.message;
-            return state;
+            let stateCopy = {...state}
+            stateCopy.onChangeMessage = action.message;
+            return stateCopy;
         }
         default:
             return state;

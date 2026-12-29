@@ -1,17 +1,14 @@
 import React from "react";
 import {ProfilePage} from '../pages/ProfilePage/ProfilePage.jsx'
-import {ProfilePostsPage} from "../pages/ProfilePostsPage/ProfilePostsPage.jsx";
-import {MessagePage} from "../pages/MessagePage/MessagePage.jsx";
 import {NavBar} from "./../components/NavBar/NavBar.jsx";
-import {BrowserRouter, Route, Routes} from "react-router";
-import {ProfileNewPostPage} from "../pages/ProfileNewPostPage/ProfileNewPostPage.jsx";
+import {Route, Routes} from "react-router";
 import {ContainerProfilePostsPage} from "../pages/ProfilePostsPage/ContainerProfilePostsPage.jsx";
 import {ContainerProfileNewPostPage} from "../pages/ProfileNewPostPage/ContainerProfileNewPostPage.jsx";
 import {ContainerMessagePage} from "../pages/MessagePage/ContainerMessagePage.jsx";
 
-function App({state, dispatch}) {
+function App() {
     return (
-        <BrowserRouter>
+        <>
             <NavBar/>
             <Routes>
                 <Route path='/'
@@ -19,15 +16,13 @@ function App({state, dispatch}) {
                 <Route path='/ProfilePage'
                        element={<ProfilePage/>}/>
                 <Route path='/MessagePage/:dialogId?'
-                       element={<ContainerMessagePage state={state.messagePage}
-                                             dispatch={dispatch}/>}/>
+                       element={<ContainerMessagePage/>}/>
                 <Route path='/ProfilePostsPage'
-                       element={<ContainerProfilePostsPage posts={state.profilePage.posts}/>}/>
+                       element={<ContainerProfilePostsPage/>}/>
                 <Route path='/ProfileNewPostPage'
-                       element={<ContainerProfileNewPostPage dispatch={dispatch}
-                                                    valueTitle={state.profilePage.onChangeTitleText}/>}/>
+                       element={<ContainerProfileNewPostPage/>}/>
             </Routes>
-        </BrowserRouter>
+        </>
     )
 }
 

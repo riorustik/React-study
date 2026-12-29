@@ -1,8 +1,11 @@
 import React from "react";
 import {ProfilePostsPage} from "./ProfilePostsPage.jsx";
+import {connect} from "react-redux";
 
-export const ContainerProfilePostsPage = ({posts}) => {
-    let statePosts = posts
-
-    return <ProfilePostsPage posts={statePosts}/>
+const mapStateToProps = state => {
+    return {
+        posts: state.profilePage.posts
+    }
 }
+
+export const ContainerProfilePostsPage = connect(mapStateToProps)(ProfilePostsPage)

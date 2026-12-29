@@ -1,16 +1,19 @@
 import React from 'react';
 import {changeMessageAction, addMessageAction} from "../../Storage/reducerMessages.js";
 import {MessagePage} from "./MessagePage.jsx";
+import {connect} from "react-redux";
 
-
-export const ContainerMessagePage = ({dispatch, state}) => {
-
-    let stateMessagePage = state;
-
-    const addMessage = () => dispatch(addMessageAction())
-
-    const onChangeMessage = (value) => dispatch(changeMessageAction(value))
-
-
-    return <MessagePage updateMessage={addMessage} updateChangeMessage={onChangeMessage} state={stateMessagePage}/>
+const mapStateToProps = state => {
+    return {
+        state: state.messagePage,
+    }
 }
+
+const mapDispatchToProps = dispatch => {
+    return {
+        updateMessage: () => dispatch(addMessageAction()),
+        updateChangeMessage: (value) => dispatch(changeMessageAction(value))
+    }
+}
+
+export const ContainerMessagePage = connect(mapStateToProps, mapDispatchToProps)(MessagePage)

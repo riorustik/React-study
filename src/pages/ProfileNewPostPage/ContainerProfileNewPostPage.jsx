@@ -1,14 +1,18 @@
 import React from "react";
 import {addPostAction, changeTitleAction} from "../../Storage/reducerPost.js";
 import {ProfileNewPostPage} from "./ProfileNewPostPage.jsx";
+import {connect} from "react-redux";
 
-export const ContainerProfileNewPostPage = ({dispatch, valueTitle}) => {
-
-    let stateValueTitle = valueTitle
-
-    const addPost = () => dispatch(addPostAction())
-
-    const onChangeTitle = (value) => dispatch(changeTitleAction(value))
-
-    return <ProfileNewPostPage updateChangeTitle={onChangeTitle} updatePost={addPost} valueTitle={stateValueTitle}/>
+const mapStateToProps = state => {
+    return {
+        valueTitle: state.profilePage.onChangeTitleText,
+    }
 }
+
+const mapDispatchToProps = dispatch => {
+    return {
+        updatePost: () => dispatch(addPostAction()), updateChangeTitle: (value) => dispatch(changeTitleAction(value)),
+    }
+}
+
+export const ContainerProfileNewPostPage = connect(mapStateToProps, mapDispatchToProps)(ProfileNewPostPage)

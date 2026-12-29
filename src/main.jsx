@@ -8,20 +8,13 @@ import {Provider} from "react-redux";
 import {BrowserRouter} from "react-router";
 
 
-const root = createRoot(document.getElementById('root'))
+createRoot(document.getElementById('root')).render(
+    <StrictMode>
+        <BrowserRouter>
+            <Provider store={store}>
+                <App/>
+            </Provider>
+        </BrowserRouter>
+    </StrictMode>,
+)
 
-export const render = () => {
-    root.render(
-        <StrictMode>
-            <BrowserRouter>
-                <Provider store={store}>
-                    <App/>
-                </Provider>
-            </BrowserRouter>
-        </StrictMode>,
-    )
-}
-
-render(store.getState());
-
-store.subscribe(() => render(store.getState()));

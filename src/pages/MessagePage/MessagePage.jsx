@@ -10,7 +10,6 @@ export const MessagePage = ({updateChangeMessage, updateMessage, state}) => {
 
     const onChangeMessage = (event) => updateChangeMessage(event.currentTarget.value)
 
-
     return (
         <main className={styles.main}>
             <div className={styles.dialogs}>
@@ -19,9 +18,9 @@ export const MessagePage = ({updateChangeMessage, updateMessage, state}) => {
                 <ul>
                     {state.dialogsUser.length > 0
                         ? state.dialogsUser.map(item => <DialogItem key={item.id}
-                                                              id={item.id}
-                                                              name={item.name}
-                                                              img={item.img}/>)
+                                                                    id={item.id}
+                                                                    name={item.name}
+                                                                    img={item.img}/>)
                         : 'нет диалогов, начните новый'}
                 </ul>
             </div>
@@ -31,11 +30,13 @@ export const MessagePage = ({updateChangeMessage, updateMessage, state}) => {
                     <div>
                         {state.messagesData.length > 0
                             ? state.messagesData.map(item => <MessageItem key={item.id}
-                                                                    message={item.message}/>)
+                                                                          message={item.message}/>)
                             : 'Сообщений нет!'}
                     </div>
                     <div className={styles.addMessage}>
-                        <textarea onChange={onChangeMessage}  className={styles.textareaModern} value={state.valueMessage}/>
+                        <textarea onChange={onChangeMessage}
+                                  className={styles.textareaModern}
+                                  value={state.onChangeMessage}/>
                         <Btn onClick={addMessage}/>
                     </div>
                 </div>
